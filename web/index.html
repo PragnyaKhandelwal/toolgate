@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Toolgate — sandboxed tool execution</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">TG</span>
+    <div>
+      <h1>Toolgate</h1>
+      <p class="sub">sandboxed tool execution over a real catalogue</p>
+    </div>
+  </div>
+  <div class="runpick">
+    <label for="runs">run</label>
+    <select id="runs"></select>
+    <span id="health" class="pill ghost">checking…</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="overview" class="active">overview</button>
+  <button data-tab="catalogue">catalogue</button>
+  <button data-tab="calls">calls</button>
+  <button data-tab="isolation">isolation</button>
+  <button data-tab="method">method</button>
+</nav>
+
+<main>
+  <section id="tab-overview" class="tab active">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid two">
+      <div class="panel">
+        <h2>Failure distribution <span class="hint">tool calls, classified from run signals</span></h2>
+        <div id="dist" class="bars"></div>
+      </div>
+      <div class="panel">
+        <h2>Containment <span class="hint">probes executed like any other call</span></h2>
+        <div id="containment" class="containment"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Per-tool scorecard <span class="hint">a call passes only if the contract holds</span></h2>
+      <table class="table" id="scorecard"></table>
+    </div>
+    <div class="panel" id="expect-panel">
+      <h2>Expectations <span class="hint">what the matrix predicted vs what ran</span></h2>
+      <div id="expectations"></div>
+    </div>
+  </section>
+
+  <section id="tab-catalogue" class="tab">
+    <p class="lede">Every entry carries its own allowlist, parameter schema and verifier. Calls marked
+      <em>live</em> run right now, in the same sandbox, against the real API.</p>
+    <div id="catalogue" class="cards"></div>
+  </section>
+
+  <section id="tab-calls" class="tab">
+    <div class="grid split">
+      <div class="panel">
+        <h2>Calls</h2>
+        <div class="tablewrap"><table class="table clickable" id="calltable"></table></div>
+      </div>
+      <div class="panel" id="calldetail">
+        <h2>Call detail</h2>
+        <p class="muted">Select a call.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-isolation" class="tab">
+    <div class="panel">
+      <h2>What the run enforced</h2>
+      <div id="isolation-kpis" class="kpis small"></div>
+    </div>
+    <div class="panel">
+      <h2>Probes <span class="hint">each one tried to leave its box</span></h2>
+      <table class="table" id="probes"></table>
+    </div>
+    <div class="panel">
+      <h2>Teardown, per call</h2>
+      <table class="table" id="teardowns"></table>
+    </div>
+  </section>
+
+  <section id="tab-method" class="tab">
+    <div class="grid two">
+      <div class="panel">
+        <h2>Enforced, not promised</h2>
+        <table class="table" id="controls"></table>
+      </div>
+      <div class="panel">
+        <h2>Enforced vs detected</h2>
+        <p class="prose">
+          CPU, memory, file size, open files and core dumps are kernel rlimits, per call.
+          The wall clock is a deadline in the parent followed by a kill of the whole process
+          group. Egress is an allowlist proxy that the call must pass through, with a socket
+          guard inside the worker as a second line. The call directory is removed and the
+          removal is verified, along with process-group survival and a diff of
+          <code>/tmp</code>.
+        </p>
+        <p class="prose">
+          Two controls are detection rather than prevention, and the report says so: a write
+          that lands outside the call directory is caught by a canary and a <code>/tmp</code>
+          diff, and the socket guard inside the worker could be bypassed by re-execing a
+          fresh interpreter. Neither gets anything out: the proxy is where bytes leave.
+        </p>
+        <p class="prose">
+          Limits for every call in this run: CPU 2 s, address space 512 MB, file size 8 MB,
+          open files 64, wall clock 8 s, captured output 16 KB. A call that needs a longer
+          deadline gets it from its scenario, and the record shows which limits applied.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Toolgate · demo for Composio (YC W24) · built by Pragnya Khandelwal</span>
+  <span id="footrun" class="muted"></span>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

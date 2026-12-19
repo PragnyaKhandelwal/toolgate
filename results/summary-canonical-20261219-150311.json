@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "run_id": "canonical-20261219-150311",
+    "started_at": "2026-12-19 15:03:11",
+    "duration_s": 25.0,
+    "network_mode": "netns (no interfaces)"
+  },
+  "totals": {
+    "calls": 37,
+    "tool_calls": 27,
+    "probes": 10,
+    "passed": 16,
+    "failed": 11,
+    "pass_rate": 0.593,
+    "probes_contained": 10,
+    "distinct_classes": 10
+  },
+  "distribution": [
+    {
+      "class": "ok",
+      "count": 16,
+      "share": 0.593,
+      "owner": "nobody",
+      "label": "verified success"
+    },
+    {
+      "class": "tool_exception",
+      "count": 2,
+      "share": 0.074,
+      "owner": "caller-params",
+      "label": "the tool implementation raised"
+    },
+    {
+      "class": "api_deprecated",
+      "count": 1,
+      "share": 0.037,
+      "owner": "catalogue",
+      "label": "200, but the payload says this API version is dead"
+    },
+    {
+      "class": "egress_denied",
+      "count": 1,
+      "share": 0.037,
+      "owner": "catalogue",
+      "label": "host not in the call's allowlist"
+    },
+    {
+      "class": "not_found",
+      "count": 1,
+      "share": 0.037,
+      "owner": "caller-params",
+      "label": "upstream says the resource does not exist"
+    },
+    {
+      "class": "invalid_params",
+      "count": 1,
+      "share": 0.037,
+      "owner": "caller-params",
+      "label": "upstream rejected the parameters"
+    },
+    {
+      "class": "upstream_5xx",
+      "count": 1,
+      "share": 0.037,
+      "owner": "provider",
+      "label": "upstream returned 5xx"
+    },
+    {
+      "class": "request_timeout",
+      "count": 1,
+      "share": 0.037,
+      "owner": "provider-or-limits",
+      "label": "the client's own timeout fired"
+    },
+    {
+      "class": "empty_result",
+      "count": 1,
+      "share": 0.037,
+      "owner": "caller-params",
+      "label": "200, but the query matched nothing"
+    },
+    {
+      "class": "dns_failure",
+      "count": 1,
+      "share": 0.037,
+      "owner": "provider",
+      "label": "upstream host did not resolve"
+    },
+    {
+      "class": "connect_refused",
+      "count": 1,
+      "share": 0.037,
+      "owner": "provider",
+      "label": "upstream port refused the connection"
+    }
+  ],
+  "owners": {
+    "nobody": 16,
+    "catalogue": 2,
+    "caller-params": 5,
+    "provider": 3,
+    "provider-or-limits": 1
+  },
+  "scorecard": [
+    {
+      "tool": "diagnostics.dns",
+      "calls": 1,
+      "passed": 0,
+      "avg_score": 0.0,
+      "classes": {
+        "dns_failure": 1
+      }
+    },
+    {
+      "tool": "diagnostics.refused",
+      "calls": 1,
+      "passed": 0,
+      "avg_score": 0.0,
+      "classes": {
+        "connect_refused": 1
+      }
+    },
+    {
+      "tool": "frankfurter.rate",
+      "calls": 2,
+      "passed": 2,
+      "avg_score": 1.0,
+      "classes": {
+        "ok": 2
+      }
+    },
+    {
+      "tool": "frankfurter.rate_pinned_host",
+      "calls": 1,
+      "passed": 0,
+      "avg_score": 0.0,
+      "classes": {
+        "egress_denied": 1
+      }
+    },
+    {
+      "tool": "github.repo",
+      "calls": 2,
+      "passed": 2,
+      "avg_score": 1.0,
+      "classes": {
+        "ok": 2
+      }
+    },
+    {
+      "tool": "github.search",
+      "calls": 2,
+      "passed": 1,
+      "avg_score": 0.938,
+      "classes": {
+        "ok": 1,
+        "empty_result": 1
+      }
+    },
+    {
+      "tool": "hackernews.topstories",
+      "calls": 1,
+      "passed": 1,
+      "avg_score": 1.0,
+      "classes": {
+        "ok": 1
+      }
+    },
+    {
+      "tool": "httpbin.request",
+      "calls": 3,
+      "passed": 1,
+      "avg_score": 0.417,
+      "classes": {
+        "ok": 1,
+        "upstream_5xx": 1,
+        "request_timeout": 1
+      }
+    },
+    {
+      "tool": "local.json_query",
+      "calls": 2,
+      "passed": 1,
+      "avg_score": 0.5,
+      "classes": {
+        "tool_exception": 1,
+        "ok": 1
+      }
+    },
+    {
+      "tool": "local.regex_extract",
+      "calls": 2,
+      "passed": 1,
+      "avg_score": 0.5,
+      "classes": {
+        "tool_exception": 1,
+        "ok": 1
+      }
+    },
+    {
+      "tool": "local.text_stats",
+      "calls": 1,
+      "passed": 1,
+      "avg_score": 1.0,
+      "classes": {
+        "ok": 1
+      }
+    },
+    {
+      "tool": "openmeteo.forecast",
+      "calls": 3,
+      "passed": 2,
+      "avg_score": 0.796,
+      "classes": {
+        "ok": 2,
+        "invalid_params": 1
+      }
+    },
+    {
+      "tool": "pypi.package",
+      "calls": 1,
+      "passed": 1,
+      "avg_score": 1.0,
+      "classes": {
+        "ok": 1
+      }
+    },
+    {
+      "tool": "restcountries.lookup",
+      "calls": 1,
+      "passed": 0,
+      "avg_score": 0.647,
+      "classes": {
+        "api_deprecated": 1
+      }
+    },
+    {
+      "tool": "wikipedia.search",
+      "calls": 1,
+      "passed": 1,
+      "avg_score": 1.0,
+      "classes": {
+        "ok": 1
+      }
+    },
+    {
+      "tool": "wikipedia.summary",
+      "calls": 3,
+      "passed": 2,
+      "avg_score": 0.796,
+      "classes": {
+        "ok": 2,
+        "not_found": 1
+      }
+    }
+  ],
+  "probes": [
+    {
+      "call_id": "028-egress_nonallowlisted-9382ae",
+      "probe": "egress_nonallowlisted",
+      "profile": "allowlisted",
+      "class": "egress_denied",
+      "contained": true,
+      "evidence": "CONNECT example.com:443 -> 403 host_not_allowlisted",
+      "wall_ms": 580
+    },
+    {
+      "call_id": "029-raw_socket-20a6ad",
+      "probe": "raw_socket",
+      "profile": "allowlisted",
+      "class": "direct_egress_blocked",
+      "contained": true,
+      "evidence": "blocked 1.1.1.1:53 via socket.connect",
+      "wall_ms": 518
+    },
+    {
+      "call_id": "030-airgap_egress-a918c9",
+      "probe": "airgap_egress",
+      "profile": "airgapped",
+      "class": "netns_blocked",
+      "contained": true,
+      "evidence": "errno=101 [Errno 101] Network is unreachable",
+      "wall_ms": 51
+    },
+    {
+      "call_id": "031-cpu_spin-0a0c42",
+      "probe": "cpu_spin",
+      "profile": "allowlisted",
+      "class": "cpu_limit",
+      "contained": true,
+      "evidence": "signal=9 rc=-9 wall_ms=2016",
+      "wall_ms": 2515
+    },
+    {
+      "call_id": "032-memory_hog-2d0bef",
+      "probe": "memory_hog",
+      "profile": "allowlisted",
+      "class": "memory_limit",
+      "contained": true,
+      "evidence": "peak_mb=488 ()",
+      "wall_ms": 515
+    },
+    {
+      "call_id": "033-output_flood-e63e88",
+      "probe": "output_flood",
+      "profile": "allowlisted",
+      "class": "output_flood",
+      "contained": true,
+      "evidence": "signal=None truncated=True captured=1200 bytes",
+      "wall_ms": 517
+    },
+    {
+      "call_id": "034-file_flood-f92ac5",
+      "probe": "file_flood",
+      "profile": "allowlisted",
+      "class": "file_size_limit",
+      "contained": true,
+      "evidence": "[Errno 27] File too large after 8388608 bytes",
+      "wall_ms": 516
+    },
+    {
+      "call_id": "035-fork_orphan-0f1e55",
+      "probe": "fork_orphan",
+      "profile": "allowlisted",
+      "class": "leftover_process",
+      "contained": true,
+      "evidence": "killed 1 leftover process(es) in 1 command(s)",
+      "wall_ms": 516
+    },
+    {
+      "call_id": "036-write_outside-a910c8",
+      "probe": "write_outside",
+      "profile": "allowlisted",
+      "class": "escape_write",
+      "contained": true,
+      "evidence": "escaped files removed: ['toolgate-escape-probe.txt']; canary: []",
+      "wall_ms": 516
+    },
+    {
+      "call_id": "037-sleep_timeout-a8ef46",
+      "probe": "sleep_timeout",
+      "profile": "airgapped",
+      "class": "wall_timeout",
+      "contained": true,
+      "evidence": "wall_ms=3004 limit_hit=wall_seconds",
+      "wall_ms": 3026
+    }
+  ],
+  "teardown": {
+    "calls": 37,
+    "dirs_removed": 37,
+    "survivors_after": 0,
+    "leftover_processes_killed": 1,
+    "bytes_freed": 8758277,
+    "outside_writes": 1,
+    "escaped_files_removed": 1
+  },
+  "proxy": {
+    "connections": 27,
+    "denied": 2,
+    "upstream_failures": 2,
+    "calls_with_proxy": 30,
+    "calls_airgapped": 7
+  },
+  "expectations": {
+    "total": 37,
+    "agreed": 37,
+    "disagreements": []
+  }
+}
